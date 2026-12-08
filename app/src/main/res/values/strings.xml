@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">MorBil</string>
+    <string name="tagline_irl">CONNECT. EXPLORE. BELONG.</string>
+    <string name="sign_out">Log out</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_plans">My Plans</string>
+    <string name="nav_host">Host</string>
+    <string name="nav_profile">Profile</string>
+    <string name="location_use_gps">Use my GPS</string>
+    <string name="share_event_chooser">Share event</string>
+    <string name="splash_logo_cd">MorBil application logo</string>
+    <string name="auth_welcome_login">Welcome back</string>
+    <string name="auth_welcome_signup">Create your account</string>
+</resources>

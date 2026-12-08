@@ -1,0 +1,6 @@
+{
+  "name": "MorBil",
+  "description": "Discover nearby concerts, festivals, talks, and IRL social gatherings across Kenya and Africa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
