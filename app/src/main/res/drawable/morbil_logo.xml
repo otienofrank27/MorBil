@@ -4,15 +4,15 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Outer subtle navy rim squircle -->
+                                           
     <path
         android:fillColor="#1D293D"
         android:pathData="M28,4 L80,4 C95,4 104,13 104,28 L104,80 C104,95 95,104 80,104 L28,104 C13,104 4,95 4,80 L4,28 C4,13 13,4 28,4 Z" />
-    <!-- Inner deep navy squircle -->
+                                     
     <path
         android:fillColor="#0F172B"
         android:pathData="M30,9 L78,9 C91,9 99,17 99,30 L99,78 C99,91 91,99 78,99 L30,99 C17,99 9,91 9,78 L9,30 C9,17 17,9 30,9 Z" />
-    <!-- Cyan rounded M monogram -->
+                                    
     <path
         android:fillColor="#00000000"
         android:pathData="M31,70 L31,43 C31,34 40,33 43.5,40 L54,58.5 L64.5,40 C68,33 77,34 77,43 L77,70"
@@ -20,7 +20,7 @@
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="7.5" />
-    <!-- White dot beneath V-vertex -->
+                                       
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M54,67.5 A5.2,5.2 0 1,1 53.99,67.5 Z" />
