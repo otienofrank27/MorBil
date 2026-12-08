@@ -288,7 +288,7 @@ fun SecurityCenterScreen(
                     }
                 }
 
-                // 1. Verification & Recovery Overview Card
+                                                           
                 MorBilGlassCard(borderColor = MorBilBorderAccent) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -432,7 +432,7 @@ fun SecurityCenterScreen(
                     }
                 }
 
-                // 2. Tracked Devices & Sessions
+                                                
                 val activeSessions = activeDetails.sessions.filter { it.isActive }
                 MorBilGlassCard {
                     Row(
@@ -524,7 +524,7 @@ fun SecurityCenterScreen(
                     )
                 }
 
-                // 3. Login & Security Activity History
+                                                       
                 MorBilGlassCard {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,

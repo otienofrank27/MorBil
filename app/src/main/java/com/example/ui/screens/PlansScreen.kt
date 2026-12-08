@@ -128,7 +128,7 @@ fun PlansScreen(
                 }
             }
 
-            // Real summary stats strip
+                                       
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -155,7 +155,7 @@ fun PlansScreen(
                 }
             }
 
-            // Segment filter row
+                                 
             item {
                 Row(
                     modifier = Modifier
@@ -173,7 +173,7 @@ fun PlansScreen(
                 }
             }
 
-            // Hosted & Joined Gatherings Section
+                                                 
             if (activeFilter == PlansSegmentFilter.ALL || activeFilter == PlansSegmentFilter.HOSTED) {
                 when (gatheringsState) {
                     is UiState.Loading -> {
@@ -271,7 +271,7 @@ fun PlansScreen(
                 }
             }
 
-            // RSVPs & Saved Events
+                                   
             if (activeFilter != PlansSegmentFilter.HOSTED) {
                 when (rsvpsState) {
                     is UiState.Loading -> {

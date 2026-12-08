@@ -150,7 +150,7 @@ fun HostScreen(
                 .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
-            // Host Studio Hero Header
+                                      
             MorBilGlassCard(
                 containerColor = MorBilCardBg,
                 borderColor = MorBilBorder,
@@ -351,7 +351,7 @@ private fun HostFormSections(
     onCapacityChange: (String) -> Unit,
     onTagsChange: (String) -> Unit,
 ) {
-    // Section 1: Vibe & Story
+                              
     MorBilGlassCard {
         Text(
             text = "1. Pick a Vibe & Story",
@@ -413,7 +413,7 @@ private fun HostFormSections(
         )
     }
 
-    // Section 2: Location & Hub
+                                
     MorBilGlassCard {
         Text(
             text = "2. Where You're Meeting",
@@ -524,7 +524,7 @@ private fun HostFormSections(
         }
     }
 
-    // Section 3: Schedule, Entry & Capacity
+                                            
     MorBilGlassCard {
         Text(
             text = "3. Schedule, Entry & Spots",

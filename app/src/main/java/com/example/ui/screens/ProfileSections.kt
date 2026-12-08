@@ -403,7 +403,7 @@ internal fun ProfileSettingsContent(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        // Notifications Card
+                             
         MorBilGlassCard {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -489,7 +489,7 @@ internal fun ProfileSettingsContent(
             )
         }
 
-        // Location & Discovery Card
+                                    
         MorBilGlassCard {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -563,7 +563,7 @@ internal fun ProfileSettingsContent(
             )
         }
 
-        // Login Auto-Fill & Session Card
+                                         
         MorBilGlassCard {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -608,7 +608,7 @@ internal fun ProfileSettingsContent(
             }
         }
 
-        // Security & 2FA Card
+                              
         MorBilGlassCard(borderColor = MorBilBorderAccent) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,

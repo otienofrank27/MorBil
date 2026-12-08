@@ -232,7 +232,7 @@ fun ProfileScreen(
                 .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // Social Profile Cover & Identity Card
+                                                   
             Surface(
                 shape = MaterialTheme.shapes.large,
                 color = MorBilCardBg,
@@ -274,7 +274,7 @@ fun ProfileScreen(
                                 )
                         )
 
-                        // Top-left Edit Banner Pill
+                                                    
                         Surface(
                             shape = RoundedCornerShape(50),
                             color = MorBilGlassBg,
@@ -306,7 +306,7 @@ fun ProfileScreen(
                             }
                         }
 
-                        // Top-right Banner Location Pill
+                                                         
                         Surface(
                             shape = RoundedCornerShape(50),
                             color = MorBilGlassBg,
@@ -455,7 +455,7 @@ fun ProfileScreen(
                 }
             }
 
-            // Segmented Tabs for Profile / Settings / My Events / Hosted
+                                                                         
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = MorBilBgSecondary,
