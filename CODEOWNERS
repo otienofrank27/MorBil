@@ -1,0 +1,10 @@
+# Repository owner/reviewer for all files.
+# Update this entry if repository ownership or review responsibility changes.
+* @otienofrank27
+
+# Keep security and licensing changes under the repository owner's review.
+/SECURITY.md @otienofrank27
+/LICENSE @otienofrank27
+/COPYRIGHT.md @otienofrank27
+/PROPRIETARY_NOTICE.md @otienofrank27
+/.github/ @otienofrank27

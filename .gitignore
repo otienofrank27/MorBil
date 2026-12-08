@@ -1,19 +1,43 @@
 *.iml
-.gradle
-.kotlin
-/local.properties
-/.idea/caches
-/.idea/libraries
+.gradle/
+.kotlin/
+.local/
+local.properties
+/.idea/caches/
+/.idea/libraries/
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Local environment and secret configuration
 .env
-debug.keystore
+.env.*
+!.env.example
+secrets.properties
+*.secrets
+*.secret
+
+# Signing material and private keys
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+
+# Credential exports
+*service-account*.json
+*credentials*.json
+
+# Local Supabase state and logs
+.supabase/
+supabase/.temp/
 *-debug.log
+*.log
