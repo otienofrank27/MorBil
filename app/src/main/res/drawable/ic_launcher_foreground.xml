@@ -4,7 +4,7 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Cyan rounded M monogram -->
+                                    
     <path
         android:fillColor="#00000000"
         android:pathData="M34,68 L34,44 C34,36 42,35 45,41 L54,57 L63,41 C66,35 74,36 74,44 L74,68"
@@ -12,7 +12,7 @@
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="6.5" />
-    <!-- Crisp white dot below V-vertex -->
+                                           
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M54,64.5 A4.5,4.5 0 1,1 53.99,64.5 Z" />
