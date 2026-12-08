@@ -265,7 +265,7 @@ fun DiscoverScreen(
             contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
-            // 1. Personalized Welcome & Brand Identity Header
+                                                              
             item {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -381,7 +381,7 @@ fun DiscoverScreen(
                 }
             }
 
-            // 2. Location Permission Rationale Banner (when off)
+                                                                 
             if (!LocationTracker.hasLocationPermission(context) && !usingGpsAnchor) {
                 item {
                     val deniedState = locationUiState as? LocationUiState.Denied
@@ -455,7 +455,7 @@ fun DiscoverScreen(
                 }
             }
 
-            // 3. Large Glass Discovery Search Bar
+                                                  
             item {
                 OutlinedTextField(
                     value = searchQuery,
@@ -489,7 +489,7 @@ fun DiscoverScreen(
                 )
             }
 
-            // 4. City Hubs + Category + Date & Entry Filters
+                                                             
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
@@ -566,7 +566,7 @@ fun DiscoverScreen(
                 }
             }
 
-            // 5. Interactive Map Radar Card (real event & anchor coordinates)
+                                                                              
             if (showRadarMap && filteredEvents.isNotEmpty()) {
                 item {
                     AnimatedVisibility(visible = showRadarMap) {
@@ -582,7 +582,7 @@ fun DiscoverScreen(
                 }
             }
 
-            // 6. Featured Hero Event Banner
+                                            
             if (featuredEvent != null) {
                 item {
                     val featuredRsvp = rsvpByEventId[featuredEvent.id]
@@ -606,7 +606,7 @@ fun DiscoverScreen(
                 }
             }
 
-            // 7. Trending Nearby Horizontal Carousel
+                                                     
             if (!hasActiveSubFilter && cityEventsPool.size > 1) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -635,7 +635,7 @@ fun DiscoverScreen(
                 }
             }
 
-            // 8. Popular Local Hosts & Communities Strip
+                                                         
             if (collectives.isNotEmpty()) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -674,7 +674,7 @@ fun DiscoverScreen(
                 }
             }
 
-            // 9. Loading Skeletons / Empty State / Responsive Event Feed
+                                                                         
             if (gatheringsState is UiState.Loading && allEvents.isEmpty()) {
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {

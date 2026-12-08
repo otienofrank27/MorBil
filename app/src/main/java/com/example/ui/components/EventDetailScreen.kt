@@ -133,7 +133,7 @@ fun EventDetailScreen(
                     .align(Alignment.TopCenter)
                     .navigationBarsPadding(),
             ) {
-                // Hero Banner dissolving seamlessly into #070B14
+                                                                 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -286,7 +286,7 @@ fun EventDetailScreen(
                     modifier = Modifier.padding(20.dp),
                     verticalArrangement = Arrangement.spacedBy(18.dp),
                 ) {
-                    // Schedule & Venue Card
+                                            
                     MorBilGlassCard(
                         containerColor = MorBilCardBg,
                         borderColor = MorBilBorder,
@@ -361,7 +361,7 @@ fun EventDetailScreen(
                         }
                     }
 
-                    // RSVP Buttons
+                                   
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -428,7 +428,7 @@ fun EventDetailScreen(
                         }
                     }
 
-                    // About Section
+                                    
                     MorBilGlassCard(
                         containerColor = MorBilBgSecondary,
                         borderColor = MorBilBorder,
@@ -466,7 +466,7 @@ fun EventDetailScreen(
                         }
                     }
 
-                    // Personal Plan / Bringing Note
+                                                    
                     MorBilGlassCard(
                         containerColor = MorBilCardBg,
                         borderColor = MorBilBorder,
@@ -510,7 +510,7 @@ fun EventDetailScreen(
                         }
                     }
 
-                    // Hosted Gathering Check-In Chat Thread
+                                                            
                     if (event.communityHosted) {
                         MorBilGlassCard(
                             containerColor = MorBilCardBg,
