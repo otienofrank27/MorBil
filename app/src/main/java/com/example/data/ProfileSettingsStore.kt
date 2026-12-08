@@ -111,7 +111,7 @@ class ProfileSettingsStore(private val context: Context) {
                 if (!exists()) mkdirs()
             }
 
-            // Clean up any older cached image of the same kind for this user
+                                                                             
             mediaDir.listFiles()?.forEach { file ->
                 if (file.name.startsWith("${safeUid}_${kind}_")) {
                     file.delete()

@@ -437,7 +437,7 @@ class MorBilRepository(
                 }
             } catch (e: SupabaseApiException) {
                 if (!isMissingSchemaOrColumnError(e)) throw e
-                // Best-effort metadata sync while schema.sql deployment is pending
+                                                                                   
                 val metaBody = JSONObject().put("data", payloadObj).toString()
                 runCatching { executeAuthUserCall(method = "PUT", bodyJson = metaBody) }
             }
@@ -445,7 +445,7 @@ class MorBilRepository(
         } catch (ce: CancellationException) {
             throw ce
         } catch (_: Exception) {
-            // Non-blocking background sync: local DataStore already persisted preference
+                                                                                         
             Result.success(Unit)
         }
     }

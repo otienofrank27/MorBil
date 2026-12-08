@@ -73,7 +73,7 @@ class SupabaseAuthService(
             ?: return SessionRestoreResult.Unauthenticated()
 
         if (!config.isConfigured()) {
-            // Preserve persisted session until user configures Secrets or logs out manually.
+                                                                                             
             return SessionRestoreResult.Authenticated(existing)
         }
 
@@ -89,7 +89,7 @@ class SupabaseAuthService(
                                 "Your previous session expired or was revoked. Please log in again."
                             )
                         } else {
-                            // Keep offline session active (Manual Logout Only).
+                                                                                
                             SessionRestoreResult.Authenticated(existing)
                         }
                     },
@@ -126,7 +126,7 @@ class SupabaseAuthService(
                 } catch (ce: CancellationException) {
                     throw ce
                 } catch (_: IOException) {
-                    // Preserve offline session (Manual Logout Only).
+                                                                     
                     SessionRestoreResult.Authenticated(existing)
                 }
             }
@@ -375,7 +375,7 @@ class SupabaseAuthService(
                             .build()
                         httpClient.newCall(secReq).execute().close()
                     } catch (_: Exception) {
-                        // Best-effort device session revocation
+                                                                
                     }
                 }
                 try {
@@ -390,7 +390,7 @@ class SupabaseAuthService(
                         .build()
                     httpClient.newCall(request).execute().close()
                 } catch (_: Exception) {
-                    // Always clear local session regardless of network reachability.
+                                                                                     
                 }
             }
             sessionStore.clearSessionOnly()
