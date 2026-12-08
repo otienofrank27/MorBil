@@ -43,7 +43,7 @@ test("branded OTP email contains 6-digit code and zero verification links", () =
   assert.ok(email.text.includes("The MorBil Security Team"));
   assert.equal(/<a\s/i.test(email.html), false);
   assert.equal(/href=/i.test(email.html), false);
-  assert.equal(/https?:\/\//i.test(email.text), false);
+  assert.equal(/https?:\/\                             
 });
 
 test("sender validation enforces verified MorBil domain and blocks webmail/injection", () => {

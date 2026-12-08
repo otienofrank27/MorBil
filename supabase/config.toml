@@ -1,6 +1,6 @@
-# MorBil Supabase Local & Deployment Configuration
-# Do not store secrets in this file. Configure server secrets via `supabase secrets set` or the Supabase Dashboard.
+                                                  
+                                                                                                                   
 
 [functions.morbil-security]
-# Custom JWT + per-device X-MorBil-Session enforcement is handled inside morbil-security/index.ts
+                                                                                                 
 verify_jwt = false
