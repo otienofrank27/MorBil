@@ -15,7 +15,7 @@ local.properties
 .externalNativeBuild/
 .cxx/
 
-# Local environment and secret configuration
+                                            
 .env
 .env.*
 !.env.example
@@ -23,7 +23,7 @@ secrets.properties
 *.secrets
 *.secret
 
-# Signing material and private keys
+                                   
 *.jks
 *.keystore
 *.p12
@@ -32,11 +32,11 @@ secrets.properties
 *.key
 *.mobileprovision
 
-# Credential exports
+                    
 *service-account*.json
 *credentials*.json
 
-# Local Supabase state and logs
+                               
 .supabase/
 supabase/.temp/
 *-debug.log
