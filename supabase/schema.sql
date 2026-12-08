@@ -1,9 +1,9 @@
--- MorBil Supabase Postgres Schema, Zero-Trust RLS, Advanced 2FA & Password Recovery
--- Run this script once in your Supabase project's SQL Editor (safe and idempotent to re-run).
+                                                                                    
+                                                                                              
 
 create extension if not exists pgcrypto;
 
--- Shared trigger helper to keep updated_at synchronized automatically
+                                                                      
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
@@ -14,7 +14,7 @@ begin
 end;
 $$;
 
--- 1. Account Security State (read-only for authenticated owner; mutations only via service_role Edge Function)
+                                                                                                               
 create table if not exists public.user_security_state (
   user_id uuid primary key references auth.users(id) on delete cascade,
   email_verified boolean not null default false,
@@ -51,7 +51,7 @@ create policy "security_state_select_own"
   on public.user_security_state for select
   using (auth.uid() = user_id);
 
--- 2. Tracked Device & Security Sessions
+                                        
 create table if not exists public.user_sessions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -86,7 +86,7 @@ create policy "user_sessions_select_own"
   on public.user_sessions for select
   using (auth.uid() = user_id);
 
--- 3. Immutable Login & Security Activity History
+                                                 
 create table if not exists public.login_activity (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -113,8 +113,8 @@ create policy "login_activity_select_own"
   on public.login_activity for select
   using (auth.uid() = user_id);
 
--- 4. Backend-Only Sensitive Security Tables (strictly zero access for anon/authenticated via RLS + REVOKE ALL)
--- Only service_role inside Supabase Edge Functions can read or mutate these tables.
+                                                                                                               
+                                                                                    
 create table if not exists public.email_otp_challenges (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -213,7 +213,7 @@ alter table public.security_rate_limits enable row level security;
 revoke all on table public.security_rate_limits from public, anon, authenticated;
 grant all on table public.security_rate_limits to service_role;
 
--- Service-role-only lookup for unverified signups awaiting Email OTP confirmation
+                                                                                  
 create or replace function public.sec_lookup_unverified_user(p_email text)
 returns table (
   user_id uuid,
@@ -241,7 +241,7 @@ $$;
 revoke all on function public.sec_lookup_unverified_user(text) from public, anon, authenticated;
 grant execute on function public.sec_lookup_unverified_user(text) to service_role;
 
--- Service-role-only lookup for password recovery across active accounts
+                                                                        
 create or replace function public.sec_lookup_user_for_recovery(p_email text)
 returns table (
   user_id uuid,
@@ -270,10 +270,10 @@ $$;
 revoke all on function public.sec_lookup_user_for_recovery(text) from public, anon, authenticated;
 grant execute on function public.sec_lookup_user_for_recovery(text) to service_role;
 
--- Drop legacy 7-argument signature if upgrading from an earlier schema revision
+                                                                                
 drop function if exists public.sec_issue_email_otp(uuid, text, text, int, int, int, int);
 
--- Atomic single-roundtrip Email OTP issuance (supports EMAIL_VERIFY and PASSWORD_RESET; strictly service_role only)
+                                                                                                                    
 create or replace function public.sec_issue_email_otp(
   p_user_id uuid,
   p_email text,
@@ -466,7 +466,7 @@ $$;
 revoke all on function public.sec_rollback_email_otp(uuid, uuid) from public, anon, authenticated;
 grant execute on function public.sec_rollback_email_otp(uuid, uuid) to service_role;
 
--- 5. Automatically initialize user_security_state for every new auth.users signup
+                                                                                  
 create or replace function public.handle_new_morbil_user()
 returns trigger
 language plpgsql
@@ -491,7 +491,7 @@ select id, false, false
 from auth.users
 on conflict (user_id) do nothing;
 
--- 6. Zero-Trust Server-Side Verification Gate for PostgREST RLS
+                                                                
 create or replace function public.has_verified_morbil_session()
 returns boolean
 language plpgsql
@@ -535,7 +535,7 @@ $$;
 revoke all on function public.has_verified_morbil_session() from public;
 grant execute on function public.has_verified_morbil_session() to authenticated;
 
--- 7. User Profiles & Profile Preferences
+                                         
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   user_id uuid not null unique references auth.users(id) on delete cascade,
@@ -602,7 +602,7 @@ create policy "profiles_delete_own"
   on public.profiles for delete
   using (auth.uid() = id and public.has_verified_morbil_session());
 
--- 8. Event RSVPs
+                 
 create table if not exists public.event_rsvps (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -651,7 +651,7 @@ create policy "rsvps_delete_own"
   on public.event_rsvps for delete
   using (auth.uid() = user_id and public.has_verified_morbil_session());
 
--- 9. Community Gatherings
+                          
 create table if not exists public.gatherings (
   id uuid primary key default gen_random_uuid(),
   host_id uuid not null references auth.users(id) on delete cascade,
@@ -709,7 +709,7 @@ create policy "gatherings_delete_host"
   on public.gatherings for delete
   using (auth.uid() = host_id and public.has_verified_morbil_session());
 
--- 10. Gathering Discussion Notes
+                                 
 create table if not exists public.gathering_notes (
   id uuid primary key default gen_random_uuid(),
   author_id uuid not null references auth.users(id) on delete cascade,
@@ -751,7 +751,7 @@ create policy "notes_delete_author"
   on public.gathering_notes for delete
   using (auth.uid() = author_id and public.has_verified_morbil_session());
 
--- 11. Private Profile Media Storage Bucket (Avatars & Banners)
+                                                               
 do $$
 begin
   if to_regclass('storage.buckets') is not null then
