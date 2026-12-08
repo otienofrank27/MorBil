@@ -182,7 +182,7 @@ fun EventPosterCard(
         elevation = CardDefaults.cardElevation(defaultElevation = if (featured) 4.dp else 0.dp),
     ) {
         Column {
-            // Consistent 16:9 immersive event photography
+                                                          
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
