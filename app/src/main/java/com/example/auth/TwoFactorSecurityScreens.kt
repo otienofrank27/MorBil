@@ -376,7 +376,7 @@ fun MandatoryTwoFactorSetupScreen(
             isConfirming = false
             res.onSuccess { confirmation ->
                 totpCode = ""
-                // Immediately drop QR/manual secret from UI memory once backend confirms activation
+                                                                                                    
                 challenge = null
                 if (confirmation.recoveryCodes.isEmpty()) {
                     onSetupFinished()

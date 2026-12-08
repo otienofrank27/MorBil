@@ -293,7 +293,7 @@ private fun SecurityVerificationGate(
                     gateState = SecurityGateState.NeedsTotpSetup(status.email.ifBlank { session.email })
                 }
                 !status.sessionTwoFaVerified -> {
-                    // Ensure this device has an active pending security session row before prompting TOTP
+                                                                                                          
                     val readyStatus = if (status.sessionId == null) {
                         securityService.registerLoginSession().getOrElse { status }
                     } else {
@@ -311,7 +311,7 @@ private fun SecurityVerificationGate(
                     onSessionInvalidated("Your session expired or was revoked. Please log in again.")
                 }
                 err is IOException && session.twoFaVerifiedLocally -> {
-                    // Offline persistence allowed ONLY if this device session already completed Email OTP + 2FA
+                                                                                                                
                     gateState = SecurityGateState.Authorized
                 }
                 else -> {

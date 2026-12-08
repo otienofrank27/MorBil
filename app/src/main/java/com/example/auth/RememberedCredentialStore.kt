@@ -114,11 +114,11 @@ private object KeystoreAesGcmCipher {
     }
 }
 
-/**
- * Hardware-keystore-backed store for permanent Supabase Auth session persistence,
- * per-device security session tracking, and Remember Me email autofill.
- * Passwords and TOTP secrets are NEVER stored locally.
- */
+   
+                                                                                  
+                                                                        
+                                                       
+   
 class RememberedCredentialStore(context: Context) {
     private val dataStore = context.applicationContext.morBilCredentialDataStore
 

@@ -152,12 +152,12 @@ fun AuthScreen(
     var rememberMeEnabled by remember { mutableStateOf(true) }
     var userClearedEmail by remember { mutableStateOf(false) }
 
-    // Log In state
+                   
     var loginEmail by remember { mutableStateOf("") }
     var loginPassword by remember { mutableStateOf("") }
     var loginPasswordVisible by remember { mutableStateOf(false) }
 
-    // Forgot Password state
+                            
     var showResetPassword by remember { mutableStateOf(false) }
     var resetEmail by remember { mutableStateOf("") }
     var resetCodeSent by remember { mutableStateOf(false) }
@@ -168,7 +168,7 @@ fun AuthScreen(
     var resetConfirmPasswordVisible by remember { mutableStateOf(false) }
     var isResetting by remember { mutableStateOf(false) }
 
-    // Sign Up state
+                    
     var fullName by remember { mutableStateOf("") }
     var username by remember { mutableStateOf("") }
     var usernameEditedManually by remember { mutableStateOf(false) }
