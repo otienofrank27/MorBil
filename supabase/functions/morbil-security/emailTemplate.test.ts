@@ -53,12 +53,12 @@ test("renders branded MorBil OTP email with greeting, prominent code, expiry, wa
 
   assert.equal(result.subject, MORBIL_OTP_EMAIL_SUBJECT);
 
-  // Greeting and XSS escaping
+                              
   assert.ok(result.text.includes("Hello Amara <script>alert(1)</script> Okafor,"));
   assert.ok(!result.html.includes("<script>alert(1)</script>"));
   assert.ok(result.html.includes("Hello Amara &lt;script&gt;alert(1)&lt;/script&gt; Okafor,"));
 
-  // Prominent OTP, expiration, security warning, signature, monogram badge, and dark/blue theme
+                                                                                                
   assert.ok(result.html.includes("482910"));
   assert.ok(result.text.includes("482910"));
   assert.ok(result.html.includes("10 minutes"));
@@ -111,5 +111,5 @@ test("renders branded MorBil password recovery OTP email with zero links", () =>
   assert.ok(recovery.text.includes("904112"));
   assert.ok(recovery.text.includes("password recovery"));
   assert.equal(/<a\s/i.test(recovery.html), false);
-  assert.equal(/https?:\/\//i.test(recovery.text), false);
+  assert.equal(/https?:\/\                                
 });

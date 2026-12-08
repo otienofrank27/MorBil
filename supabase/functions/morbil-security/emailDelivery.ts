@@ -1,5 +1,5 @@
-// Multi-Provider Low-Latency Transactional Email API Engine
-// Supports Resend, Brevo, SendGrid, Postmark, and Mailgun with transient retries and automatic failover.
+                                                            
+                                                                                                         
 
 import {
   type BrandedOtpEmailContent,
@@ -280,7 +280,7 @@ function extractMessageId(provider: EmailProviderName, rawBody: string, headers:
     if (provider === "postmark" && typeof obj.MessageID === "string") return obj.MessageID;
     if (provider === "mailgun" && typeof obj.id === "string") return obj.id;
   } catch {
-    // Non-JSON response body (e.g. SendGrid 202 empty body)
+                                                            
   }
   return headers.get("x-message-id") ?? headers.get("x-request-id") ?? null;
 }
@@ -331,11 +331,11 @@ export async function dispatchOtpEmailWithFailover(params: {
         const lowerBody = rawBody.toLowerCase();
         if (resp.status === 401) {
           lastErrorCode = "EMAIL_PROVIDER_AUTH_FAILED";
-          break; // Switch to backup provider if key is invalid
+          break;                                               
         }
         if (resp.status === 403 && (lowerBody.includes("domain") || lowerBody.includes("sender"))) {
           lastErrorCode = "SENDER_DOMAIN_UNVERIFIED_AT_PROVIDER";
-          break; // Switch to backup provider if sender not verified here
+          break;                                                         
         }
 
         if (isRetryableStatus(resp.status) && attempt < 2) {

@@ -1,6 +1,6 @@
-// MorBil Supabase Edge Function: Email OTP, TOTP 2FA, Recovery Codes, Device Sessions & Security Controls
-// Deploy with: supabase functions deploy morbil-security --no-verify-jwt
-// (JWT authentication is verified inside this function for all authenticated endpoints.)
+                                                                                                          
+                                                                         
+                                                                                         
 
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import {
@@ -48,7 +48,7 @@ function buildEmailProviderConfig(): EmailProviderConfig {
   };
 }
 
-const OTP_EXPIRY_SECONDS = 600; // 10 minutes
+const OTP_EXPIRY_SECONDS = 600;              
 const OTP_COOLDOWN_SECONDS = 60;
 const OTP_MAX_SENDS_PER_HOUR = 6;
 const OTP_MAX_ATTEMPTS = 5;
@@ -131,7 +131,7 @@ function generateRandomToken(byteLength = 32): string {
   crypto.getRandomValues(bytes);
   return btoa(String.fromCharCode(...bytes))
     .replace(/\+/g, "-")
-    .replace(/\//g, "_")
+    .replace(/\         
     .replace(/=+$/, "");
 }
 
@@ -425,7 +425,7 @@ async function issueAndDispatchEmailOtp(params: {
     recipientName = row.recipient_name ?? null;
     if (row.expires_at) expiresAtIso = new Date(row.expires_at).toISOString();
   } else {
-    // Fallback if SQL schema has not yet been re-run with sec_issue_email_otp
+                                                                              
     const state = await ensureSecurityState(admin, userId);
     if (purpose === "EMAIL_VERIFY" && state.email_verified) {
       return { ok: false, status: 409, body: { error: "Email is already verified." } };
@@ -699,7 +699,7 @@ async function ensureInitialProfileFromMetadata(
   });
 
   if (error) {
-    // If username collides, append deterministic suffix from userId so registration stays smooth
+                                                                                                 
     if (error.code === "23505") {
       const suffix = userId.replace(/-/g, "").slice(0, 5);
       const fallbackUsername = `${rawUsername.slice(0, 24)}_${suffix}`;
@@ -820,7 +820,7 @@ Deno.serve(async (req: Request) => {
     };
     if (bio) userMetadata.bio = bio;
 
-    // Create account via Admin API so GoTrue does NOT dispatch a confirmation link email.
+                                                                                          
     const { data: createdData, error: createErr } = await admin.auth.admin.createUser({
       email: rawEmail,
       password,
@@ -848,7 +848,7 @@ Deno.serve(async (req: Request) => {
     });
 
     if (!dispatchResult.ok) {
-      // Clean up the brand-new unverified user so retry registration isn't blocked
+                                                                                   
       await admin.auth.admin.deleteUser(createdUserId).catch((e) => {
         console.error("Cleanup failed for unverified user after email failure:", e);
       });
@@ -892,7 +892,7 @@ Deno.serve(async (req: Request) => {
     const { data: rows } = await admin.rpc("sec_lookup_user_for_recovery", { p_email: rawEmail });
     const match = Array.isArray(rows) ? rows[0] : rows;
     if (!match || !match.user_id) {
-      // Anti-enumeration response: indistinguishable timing/body
+                                                                 
       return jsonResponse(200, {
         requested: true,
         expires_in_seconds: OTP_EXPIRY_SECONDS,
@@ -1042,7 +1042,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    // Consume recovery OTP immediately before updating credentials
+                                                                   
     const nowIso = new Date().toISOString();
     await admin
       .from("email_otp_challenges")
@@ -1057,7 +1057,7 @@ Deno.serve(async (req: Request) => {
       return jsonResponse(400, { error: pwdErr.message || "Unable to update password." });
     }
 
-    // Revoke all active MorBil device sessions so lost/compromised sessions cannot remain logged in
+                                                                                                    
     await admin
       .from("user_sessions")
       .update({
@@ -1100,7 +1100,7 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  // Unauthenticated OTP actions are strictly limited to freshly created, unverified accounts
+                                                                                             
   if (!authUser && (action === "send_email_otp" || action === "verify_email_otp")) {
     const targetEmail = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     if (!targetEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
@@ -1110,7 +1110,7 @@ Deno.serve(async (req: Request) => {
     const match = Array.isArray(rows) ? rows[0] : rows;
     if (!match || !match.user_id) {
       if (action === "send_email_otp") {
-        // Generic response prevents account enumeration
+                                                        
         return jsonResponse(200, {
           sent: true,
           expires_in_seconds: OTP_EXPIRY_SECONDS,
@@ -1376,7 +1376,7 @@ Deno.serve(async (req: Request) => {
           });
         }
 
-        // Consume immediately for replay protection
+                                                    
         await admin
           .from("email_otp_challenges")
           .update({ consumed_at: new Date().toISOString() })
@@ -1928,7 +1928,7 @@ Deno.serve(async (req: Request) => {
           try {
             await admin.auth.admin.signOut(jwt, "global");
           } catch {
-            // Device session revocation already enforces server-side termination
+                                                                                 
           }
         }
 

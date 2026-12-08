@@ -1,5 +1,5 @@
-// Branded MorBil Email Verification OTP Template & Strict Sender Domain Validator
-// Strictly sends a 6-digit OTP code (never a verification link) with zero heavy inline binary attachments.
+                                                                                  
+                                                                                                           
 
 export const MORBIL_SENDER_DISPLAY_NAME = "MorBil";
 export const MORBIL_OTP_EMAIL_SUBJECT = "MorBil – Email Verification Code";
